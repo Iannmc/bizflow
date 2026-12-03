@@ -46,14 +46,14 @@ const hourlyData = [
 ];
 
 const revenueData = [
-  { month: "Jan", revenue: 45000 },
-  { month: "Feb", revenue: 62000 },
-  { month: "Mar", revenue: 54000 },
-  { month: "Apr", revenue: 78000 },
-  { month: "May", revenue: 68000 },
-  { month: "Jun", revenue: 95000 },
-  { month: "Jul", revenue: 82000 },
-  { month: "Aug", revenue: 110000 },
+  { month: "Jan", revenue: 45000, previous: 35000 },
+  { month: "Feb", revenue: 62000, previous: 42000 },
+  { month: "Mar", revenue: 54000, previous: 48000 },
+  { month: "Apr", revenue: 78000, previous: 55000 },
+  { month: "May", revenue: 68000, previous: 59000 },
+  { month: "Jun", revenue: 95000, previous: 70000 },
+  { month: "Jul", revenue: 82000, previous: 75000 },
+  { month: "Aug", revenue: 110000, previous: 85000 },
 ];
 
 const transactions = [
@@ -384,12 +384,20 @@ export default function Home() {
                       }}
                     />
 
-                    <Bar
+                   <Bar
                       dataKey="revenue"
-                      fill="#8b5cf6"
+                       fill="#8b5cf6"
                       radius={[5, 5, 0, 0]}
                       maxBarSize={25}
-                    />
+                      />
+
+                      <Bar
+                        dataKey="previous"
+                        fill="#24212e"
+                        radius={[5, 5, 0, 0]}
+                        maxBarSize={25}
+                      />
+
                   </BarChart>
                 </ResponsiveContainer>
               </div>
